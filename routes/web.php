@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminMarketingController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -49,4 +50,29 @@ Route::middleware(['auth'])->prefix('sales')->name('sales.')->group(function () 
     Route::resource('orders', \App\Http\Controllers\SalesOrderController::class)->except(['destroy']);
     Route::post('orders/{order}/submit', [\App\Http\Controllers\SalesOrderController::class, 'submit'])->name('orders.submit');
     Route::post('orders/{order}/cancel', [\App\Http\Controllers\SalesOrderController::class, 'cancel'])->name('orders.cancel');
+});
+
+Route::middleware(['auth'])->prefix('admin-marketing')->name('admin_marketing.')->group(function () {
+    // Verifikasi Stock
+    Route::get('verify-stock', [AdminMarketingController::class, 'verifyStock'])->name('verify_stock');
+    Route::get('process-verification/{order}', [AdminMarketingController::class, 'processVerification'])->name('process_verification');
+    
+    // Surat Jalan
+    Route::get('delivery-orders/create/{order}', [AdminMarketingController::class, 'createDeliveryOrder'])->name('create_delivery_order');
+    Route::post('delivery-orders/store/{order}', [AdminMarketingController::class, 'storeDeliveryOrder'])->name('store_delivery_order');
+    Route::get('delivery-orders', [AdminMarketingController::class, 'deliveryOrders'])->name('delivery_orders.index');
+    Route::get('delivery-orders/{deliveryOrder}', [AdminMarketingController::class, 'showDeliveryOrder'])->name('delivery_orders.show');
+    
+    // Purchase Request
+    Route::get('purchase-requests/create/{order}', [AdminMarketingController::class, 'createPurchaseRequest'])->name('create_purchase_request');
+    Route::post('purchase-requests/store/{order}', [AdminMarketingController::class, 'storePurchaseRequest'])->name('store_purchase_request');
+    Route::get('purchase-requests', [AdminMarketingController::class, 'purchaseRequests'])->name('purchase_requests.index');
+    Route::get('purchase-requests/{purchaseRequest}', [AdminMarketingController::class, 'showPurchaseRequest'])->name('purchase_requests.show');
+    
+    // Barang Masuk
+    Route::get('incoming-products', [AdminMarketingController::class, 'incomingProducts'])->name('incoming_products');
+    Route::post('process-incoming/{purchaseRequest}', [AdminMarketingController::class, 'processIncomingProducts'])->name('process_incoming');
+    
+    // Update Status Order
+    Route::post('update-status/{order}/{status}', [AdminMarketingController::class, 'updateOrderStatus'])->name('update_order_status');
 });

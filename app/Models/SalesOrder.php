@@ -27,6 +27,12 @@ class SalesOrder extends Model
         'total_amount' => 'decimal:2',
     ];
 
+    // app/Models/SalesOrder.php
+    public function deliveryOrder()
+    {
+        return $this->hasOne(DeliveryOrder::class);
+    }
+
     public function customer()
     {
         return $this->belongsTo(Customer::class);

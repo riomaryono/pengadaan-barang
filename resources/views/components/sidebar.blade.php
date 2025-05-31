@@ -80,6 +80,53 @@
 
               </li>
 
+              <li class="sidebar-item has-sub {{ Request::is('sales/orders*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-bag-fill"></i>
+                    <span>Sales Orders</span>
+                </a>
+                <ul class="submenu">
+                    <li class="submenu-item {{ Request::is('sales/orders') ? 'active' : '' }}">
+                        <a href="{{ route('sales.orders.index') }}" class="submenu-link">Daftar Orders</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="{{ route('sales.orders.create') }}" class="submenu-link">Buat Order</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="sidebar-item has-sub {{ Request::is('admin-marketing/*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-briefcase-fill"></i>
+                    <span>Admin Marketing</span>
+                </a>
+                <ul class="submenu">
+
+                    {{-- Verifikasi Stock --}}
+                    <li class="submenu-item {{ Request::is('admin-marketing/verify-stock') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.verify_stock') }}" class="submenu-link">Verifikasi Stok</a>
+                    </li>
+
+                    {{-- Surat Jalan --}}
+                    <li class="submenu-item {{ Request::is('admin-marketing/delivery-orders') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.delivery_orders.index') }}" class="submenu-link">Surat Jalan</a>
+                    </li>
+
+                    {{-- Purchase Request --}}
+                    <li class="submenu-item {{ Request::is('admin-marketing/purchase-requests') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.purchase_requests.index') }}" class="submenu-link">Purchase Request</a>
+                    </li>
+
+                    {{-- Barang Masuk --}}
+                    <li class="submenu-item {{ Request::is('admin-marketing/incoming-products') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.incoming_products') }}" class="submenu-link">Barang Masuk</a>
+                    </li>
+
+                </ul>
+            </li>
+
+
+
               <li class="sidebar-item  {{ Request::is('profile*') ? 'active' : '' }}">
                 <a href="/profile/show" class='sidebar-link'>
                     <i class="bi bi-gear-fill"></i>

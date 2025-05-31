@@ -5,7 +5,7 @@
             <p>{{ date('Y') }} &copy; {{ config('app.name') }}</p>
           </div>
           <div class="float-end">
-            <p>Created by <a href="https://vanzdev.com">VANZDEV</a></p>
+            <p>Created by <a href="">PT MITRA BANGUNAN ABADI</a></p>
           </div>
       </div>
   </div>
