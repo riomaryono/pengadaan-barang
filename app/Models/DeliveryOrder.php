@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Invoice; // Pastikan sudah import model Invoice
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class DeliveryOrder extends Model
@@ -18,13 +19,24 @@ class DeliveryOrder extends Model
         'driver_name',
         'vehicle_number',
         'items',
-        'status'
+        'status',
+        'warehouse_status',
+        'prepared_at',
+        'shipped_at',
+        'delivered_at'
     ];
 
     protected $casts = [
         'items' => 'array',
         'delivery_date' => 'date'
     ];
+
+
+public function invoice()
+{
+    return $this->hasOne(Invoice::class);
+}
+
 
     public function salesOrder()
     {
@@ -34,6 +46,16 @@ class DeliveryOrder extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('warehouse_status', 'pending');
+    }
+
+    public function scopePrepared($query)
+    {
+        return $query->where('warehouse_status', 'prepared');
     }
 
     protected static function boot()

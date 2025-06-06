@@ -1,0 +1,52 @@
+@extends('layouts.app-vertical')
+
+@section('content')
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Daftar Surat Jalan</h3>
+                <p class="text-subtitle text-muted">Surat jalan yang perlu diproses menjadi invoice</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Surat Jalan Belum Diproses</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>No. DO</th>
+                            <th>Customer</th>
+                            <th>Tanggal Pengiriman</th>
+                            <th>Total Order</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($deliveryOrders as $do)
+                        <tr>
+                            <td>{{ $do->do_number }}</td>
+                            <td>{{ $do->salesOrder->customer->name }}</td>
+                            <td>{{ $do->delivery_date->format('d M Y') }}</td>
+                            <td>Rp {{ number_format($do->salesOrder->total_amount, 2) }}</td>
+                            <td>
+                                <a href="{{ route('finance.delivery_orders.accept', $do->id) }}" 
+                                   class="btn btn-sm btn-primary">
+                                   <i class="bi bi-check-circle"></i> Proses Invoice
+                                </a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                {{ $deliveryOrders->links() }}
+            </div>
+        </div>
+    </section>
+</div>
+@endsection

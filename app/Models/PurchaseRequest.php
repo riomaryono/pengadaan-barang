@@ -16,7 +16,10 @@ class PurchaseRequest extends Model
         'user_id',
         'items',
         'status',
-        'notes'
+        'notes',
+        'approver_id',
+        'approved_at',
+        'approval_notes',
     ];
 
     protected $casts = [
@@ -31,6 +34,11 @@ class PurchaseRequest extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+     public function purchaseOrder()
+    {
+        return $this->hasOne(PurchaseOrder::class);
     }
 
     protected static function boot()

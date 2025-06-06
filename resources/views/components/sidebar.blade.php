@@ -125,7 +125,113 @@
                 </ul>
             </li>
 
+            <li class="sidebar-item has-sub {{ Request::is('warehouse*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Gudang (Warehouse)</span>
+                </a>
+                <ul class="submenu">
 
+                    {{-- Dashboard & Surat Jalan --}}
+                    <li class="submenu-item {{ Request::is('warehouse') ? 'active' : '' }}">
+                        <a href="{{ route('warehouse.index') }}" class="submenu-link">Dashboard</a>
+                    </li>
+
+                    {{-- Barang Masuk --}}
+                    <li class="submenu-item {{ Request::is('warehouse/incoming/create') ? 'active' : '' }}">
+                        <a href="{{ route('warehouse.incoming.create') }}" class="submenu-link">Tambah Barang Masuk</a>
+                    </li>
+
+                    {{-- Riwayat Inventory --}}
+                    <li class="submenu-item {{ Request::is('warehouse/logs') ? 'active' : '' }}">
+                        <a href="{{ route('warehouse.logs') }}" class="submenu-link">Riwayat Inventory</a>
+                    </li>
+
+                </ul>
+            </li>
+
+
+            <li class="sidebar-item has-sub {{ Request::is('gm*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <span>GM Panel</span>
+                </a>
+                <ul class="submenu">
+
+                    {{-- Dashboard --}}
+                    <li class="submenu-item {{ Request::is('gm') ? 'active' : '' }}">
+                        <a href="{{ route('gm.dashboard') }}" class="submenu-link">Dashboard</a>
+                    </li>
+
+                    {{-- Purchase Request Approval --}}
+                    <li class="submenu-item {{ Request::is('gm/purchase-requests') ? 'active' : '' }}">
+                        <a href="{{ route('gm.purchase_requests') }}" class="submenu-link">Purchase Request</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="sidebar-item has-sub {{ Request::is('purchasing*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-cart-check-fill"></i>
+                    <span>Purchasing</span>
+                </a>
+                <ul class="submenu">
+
+                    {{-- Dashboard Purchasing --}}
+                    <li class="submenu-item {{ Request::is('purchasing') ? 'active' : '' }}">
+                        <a href="{{ route('purchasing.index') }}" class="submenu-link">Dashboard</a>
+                    </li>
+
+                    {{-- Purchase Orders --}}
+                    <li class="submenu-item {{ Request::is('purchasing/orders') ? 'active' : '' }}">
+                        <a href="{{ route('purchasing.orders') }}" class="submenu-link">Daftar Purchase Order</a>
+                    </li>
+
+                </ul>
+            </li>
+
+             <li class="sidebar-item has-sub {{ Request::is('finance*') ? 'active' : '' }}">
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-cash-stack"></i>
+                    <span>Finance</span>
+                </a>
+                <ul class="submenu">
+
+                    {{-- Daftar Invoice --}}
+                    <li class="submenu-item {{ Request::is('finance/invoices*') ? 'active' : '' }}">
+                        <a href="{{ route('finance.delivery_orders') }}" class="submenu-link">
+                            Surat Jalan
+                        </a>
+                    </li>
+
+                    <li class="submenu-item {{ Request::is('finance/invoices*') ? 'active' : '' }}">
+                        <a href="{{ route('finance.invoices') }}" class="submenu-link">
+                            <i class="bi bi-receipt"></i> Invoice
+                        </a>
+                    </li>
+
+                    {{-- Daftar Pembayaran --}}
+                    <li class="submenu-item {{ Request::is('finance/payments') ? 'active' : '' }}">
+                        <a href="{{ route('finance.payments.index') }}" class="submenu-link">
+                            <i class="bi bi-credit-card-2-front"></i> Pembayaran
+                        </a>
+                    </li>
+
+                    {{-- Input Pembayaran --}}
+                    <li class="submenu-item {{ Request::is('finance/payments/create') ? 'active' : '' }}">
+                        <a href="{{ route('finance.payments.create') }}" class="submenu-link">
+                            <i class="bi bi-wallet2"></i> Input Pembayaran
+                        </a>
+                    </li>
+
+                    {{-- Laporan Keuangan --}}
+                    <li class="submenu-item {{ Request::is('finance/reports*') ? 'active' : '' }}">
+                        <a href="{{ route('finance.reports') }}" class="submenu-link">
+                            <i class="bi bi-graph-up"></i> Laporan
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
               <li class="sidebar-item  {{ Request::is('profile*') ? 'active' : '' }}">
                 <a href="/profile/show" class='sidebar-link'>

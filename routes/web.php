@@ -5,6 +5,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminMarketingController;
+use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\GMController;
+use App\Http\Controllers\PurchasingController;
+use App\Http\Controllers\FinanceController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -75,4 +79,70 @@ Route::middleware(['auth'])->prefix('admin-marketing')->name('admin_marketing.')
     
     // Update Status Order
     Route::post('update-status/{order}/{status}', [AdminMarketingController::class, 'updateOrderStatus'])->name('update_order_status');
+});
+
+Route::middleware(['auth'])->prefix('warehouse')->name('warehouse.')->group(function () {
+    // Dashboard & Surat Jalan
+    Route::get('/', [WarehouseController::class, 'index'])->name('index');
+    Route::post('prepare/{deliveryOrder}', [WarehouseController::class, 'prepareDelivery'])->name('prepare');
+    Route::post('ship/{deliveryOrder}', [WarehouseController::class, 'shipDelivery'])->name('ship');
+
+    // Barang Masuk
+    Route::get('incoming/create', [WarehouseController::class, 'createIncoming'])->name('incoming.create');
+    Route::post('incoming/store', [WarehouseController::class, 'storeIncoming'])->name('incoming.store');
+
+    // Riwayat Inventory
+    Route::get('logs', [WarehouseController::class, 'inventoryLogs'])->name('logs');
+});
+
+Route::middleware(['auth'])->prefix('gm')->name('gm.')->group(function () {
+    // Dashboard
+    Route::get('/', [GMController::class, 'dashboard'])->name('dashboard');
+
+    // Purchase Request Approval
+    Route::get('purchase-requests', [GMController::class, 'purchaseRequests'])->name('purchase_requests');
+    Route::post('approve-pr/{purchaseRequest}', [GMController::class, 'approvePurchaseRequest'])->name('approve_pr');
+
+    // Reports
+    Route::get('sales-report', [GMController::class, 'salesReport'])->name('sales_report');
+    Route::get('inventory-report', [GMController::class, 'inventoryReport'])->name('inventory_report');
+});
+
+Route::middleware(['auth'])->prefix('purchasing')->name('purchasing.')->group(function () {
+    // Purchase Requests
+    Route::get('/', [PurchasingController::class, 'index'])->name('index');
+    Route::get('create/{purchaseRequest}', [PurchasingController::class, 'create'])->name('create');
+    Route::post('store/{purchaseRequest}', [PurchasingController::class, 'store'])->name('store');
+
+    // Purchase Orders
+    Route::get('orders', [PurchasingController::class, 'orders'])->name('orders');
+    Route::get('orders/{purchaseOrder}', [PurchasingController::class, 'show'])->name('orders.show');
+    Route::get('print/{purchaseOrder}', [PurchasingController::class, 'print'])->name('orders.print');
+
+    Route::put('orders/{purchaseOrder}/status', [PurchasingController::class, 'updateStatus'])
+        ->name('orders.update-status');
+});
+
+
+Route::prefix('finance')->name('finance.')->middleware(['auth'])->group(function () {
+    // Invoice
+    Route::get('/invoices', [FinanceController::class, 'invoices'])->name('invoices');
+    Route::get('/invoices/{invoice}', [FinanceController::class, 'showInvoice'])->name('invoices.show');
+    Route::get('/invoices/{invoice}/print', [FinanceController::class, 'printInvoice'])->name('invoices.print');
+    Route::get('/invoices/create/{deliveryOrder}', [FinanceController::class, 'createInvoice'])->name('invoices.create');
+    Route::post('/invoices/create/{deliveryOrder}', [FinanceController::class, 'storeInvoice'])->name('invoices.store');
+
+    // Pembayaran
+    Route::get('/payments', [FinanceController::class, 'payments'])->name('payments.index');
+    Route::get('/payments/create', [FinanceController::class, 'createPayment'])->name('payments.create');
+    Route::post('/payments/store', [FinanceController::class, 'storePayment'])->name('payments.store');
+
+    // Laporan
+    Route::get('/reports', [FinanceController::class, 'reports'])->name('reports');
+
+    Route::get('delivery-orders', [FinanceController::class, 'deliveryOrders'])->name('delivery_orders');
+    Route::get('delivery-orders/{deliveryOrder}/accept', [FinanceController::class, 'acceptDeliveryOrder'])->name('delivery_orders.accept');
+    
+    // Invoice
+    Route::post('invoices/store/{deliveryOrder}', [FinanceController::class, 'storeInvoice'])->name('invoices.store');
 });
