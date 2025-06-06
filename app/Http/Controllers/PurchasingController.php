@@ -92,4 +92,17 @@ class PurchasingController extends Controller
         $pdf = \PDF::loadView('purchasing.print', compact('purchaseOrder'));
         return $pdf->stream('PO-' . $purchaseOrder->po_number . '.pdf');
     }
+
+    public function updateStatus(Request $request, PurchaseOrder $purchaseOrder)
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:ordered,shipped,received,cancelled,delivered'
+        ]);
+
+        $purchaseOrder->status = $validated['status'];
+        $purchaseOrder->save();
+
+        return redirect()->back()->with('success', 'Status Purchase Order berhasil diperbarui.');
+    }
+
 }

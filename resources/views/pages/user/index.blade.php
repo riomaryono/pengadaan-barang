@@ -37,12 +37,23 @@
                       <td>{{ $user->email }}</td>
                       <td>{{ $user->address ?? '-' }}</td>
                       <td>
-                        @if ($user->role == 'admin')
-                          <span class="badge bg-light-success">Admin</span>
-                        @else
-                          <span class="badge bg-light-warning">Customer</span>
-                        @endif
+                        @php
+                          $badgeClass = [
+                              'admin' => 'bg-light-success',
+                              'sales' => 'bg-light-info',
+                              'marketing' => 'bg-light-primary',
+                              'gudang' => 'bg-light-warning',
+                              'manager' => 'bg-light-secondary',
+                              'purchasing' => 'bg-light-danger',
+                              'finance' => 'bg-light-dark',
+                          ];
+                          $roleLabel = ucfirst($user->role); // contoh: 'Admin', 'Sales', dsb.
+                          $badge = $badgeClass[$user->role] ?? 'bg-light';
+                        @endphp
+
+                        <span class="badge {{ $badge }}">{{ $roleLabel }}</span>
                       </td>
+
                       <td>
                         <div class="btn-group">
 

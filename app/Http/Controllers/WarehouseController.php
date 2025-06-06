@@ -15,12 +15,28 @@ class WarehouseController extends Controller
     public function index()
     {
         $deliveryOrders = DeliveryOrder::with(['salesOrder.customer', 'salesOrder.items.product'])
-            ->where('warehouse_status', 'pending')
+            ->whereIn('warehouse_status', ['pending', 'prepared']) // menampilkan pending dan prepared
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
         return view('pages.warehouse.index', compact('deliveryOrders'));
     }
+
+    // Konfirmasi Penyerahan Barang ke Customer
+    public function deliverToCustomer(DeliveryOrder $deliveryOrder)
+    {
+        // Pastikan status sebelumnya adalah 'shipped'
+        if ($deliveryOrder->warehouse_status !== 'prepared') {
+            return back()->with('error', 'Barang belum dikirim, tidak dapat ditandai sebagai delivered.');
+        }
+
+        $deliveryOrder->warehouse_status = 'delivered';
+        $deliveryOrder->delivered_at = now(); // pastikan kolom ini ada di tabel delivery_orders
+        $deliveryOrder->save();
+
+        return back()->with('success', 'Barang berhasil diserahkan ke customer.');
+    }
+
 
     // Input Barang Masuk (Purchase Request -> Gudang)
     public function createIncoming()

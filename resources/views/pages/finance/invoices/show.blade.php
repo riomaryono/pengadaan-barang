@@ -40,10 +40,10 @@
                     <div class="col-md-6">
                         <h6>Customer</h6>
                         <p>
-                            <strong>{{ $invoice->customer->name }}</strong><br>
-                            {{ $invoice->customer->address }}<br>
-                            Telp: {{ $invoice->customer->phone }}<br>
-                            Email: {{ $invoice->customer->email }}
+                            <strong>{{ optional($invoice->customer)->name }}</strong><br>
+                            {{ optional($invoice->customer)->address }}<br>
+                            Telp: {{ optional($invoice->customer)->phone }}<br>
+                            Email: {{ optional($invoice->customer)->email }}
                         </p>
                     </div>
                     <div class="col-md-6 text-end">
@@ -52,7 +52,7 @@
                             <strong>No. Invoice:</strong> {{ $invoice->invoice_number }}<br>
                             <strong>Tanggal Invoice:</strong> {{ $invoice->invoice_date->format('d M Y') }}<br>
                             <strong>Jatuh Tempo:</strong> {{ $invoice->due_date->format('d M Y') }}<br>
-                            <strong>No. DO:</strong> {{ $invoice->deliveryOrder->do_number }}
+                            <strong>No. DO:</strong> {{ optional($invoice->deliveryOrder)->do_number }}
                         </p>
                     </div>
                 </div>
@@ -76,8 +76,8 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $item->product->name }}</td>
                             <td>{{ $item->quantity }}</td>
-                            ($item->price, 0, ',', '.') }}</td>
-                            <td>Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</td>
+                            <td>Rp {{ number_format($item->unit_price, 0, ',', '.') }}</td>
+                            <td>Rp {{ number_format($item->quantity * $item->unit_price  , 0, ',', '.') }}</td>
                         </tr>
                         @endforeach
                     </tbody>
@@ -86,9 +86,17 @@
                             <th colspan="4" class="text-end">Total</th>
                             <th>
                                 Rp {{ number_format($invoice->deliveryOrder->salesOrder->items->sum(function($item) {
-                                    return $item->price * $item->quantity;
+                                    return $item->unit_price * $item->quantity;
                                 }), 0, ',', '.') }}
                             </th>
+                        </tr>
+                        <tr>
+                            <th colspan="4" class="text-end">Pajak</th>
+                            <th>Rp {{ number_format($invoice->tax_amount, 0, ',', '.') }}</th>
+                        </tr>
+                        <tr>
+                            <th colspan="4" class="text-end">Grand Total</th>
+                            <th>Rp {{ number_format($invoice->grand_total, 0, ',', '.') }}</th>
                         </tr>
                     </tfoot>
                 </table>
@@ -100,6 +108,7 @@
                 </div>
                 @endif
             </div>
+
         </div>
     </section>
 </div>

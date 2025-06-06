@@ -5,6 +5,7 @@ use App\Models\DeliveryOrder;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\PurchaseOrder;
+use App\Models\SalesOrder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use PDF;
@@ -15,7 +16,7 @@ class FinanceController extends Controller
     {
         $deliveryOrders = DeliveryOrder::with(['salesOrder.customer'])
             ->whereDoesntHave('invoice') 
-            ->where('status', 'delivered') 
+            ->where('warehouse_status', 'delivered') 
             ->orderBy('delivery_date', 'desc')
             ->paginate(10);
 
@@ -72,9 +73,22 @@ class FinanceController extends Controller
         ]);
 
         // Update status sales order
-        $deliveryOrder->salesOrder->update(['status' => 'completed']);
+        $deliveryOrder->salesOrder->update([
+            'status' => SalesOrder::STATUS_COMPLETED,
+        ]);
+
+
 
         return redirect()->route('finance.invoices.show', $invoice->id)
             ->with('success', 'Invoice berhasil dibuat');
     }
+
+    public function showInvoice($invoiceId)
+    {
+        $invoice = Invoice::with(['deliveryOrder.salesOrder.customer', 'payments'])
+            ->findOrFail($invoiceId);
+
+        return view('pages.finance.invoices.show', compact('invoice'));
+    }
+
 }

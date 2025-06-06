@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SalesOrder;
 use App\Models\PurchaseRequest;
 use App\Models\DeliveryOrder;
+use App\Models\InventoryLog;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -145,6 +146,17 @@ class AdminMarketingController extends Controller
             $product = Product::find($item['product_id']);
             $product->stock += $item['quantity'];
             $product->save();
+
+            // Tambahkan log inventory
+            InventoryLog::create([
+                'product_id' => $product->id,
+                'user_id' => Auth::id(), // User yang sedang login (misalnya admin gudang)
+                'type' => 'in', // Menandakan barang masuk
+                'quantity' => $item['quantity'],
+                'reference_type' => 'purchase_request',
+                'reference_id' => $purchaseRequest->id,
+                'notes' => 'Barang masuk dari Purchase Request #' . $purchaseRequest->id,
+            ]);
         }
 
         $purchaseRequest->status = 'processed';
@@ -153,7 +165,7 @@ class AdminMarketingController extends Controller
         // Cek apakah sales order sudah bisa diproses
         $salesOrder = $purchaseRequest->salesOrder;
         $allItemsAvailable = true;
-        
+
         foreach ($salesOrder->items as $item) {
             if ($item->product->stock < $item->quantity) {
                 $allItemsAvailable = false;
@@ -167,7 +179,7 @@ class AdminMarketingController extends Controller
         }
 
         return redirect()->route('admin_marketing.verify_stock')
-            ->with('success', 'Stok barang berhasil diupdate.');
+            ->with('success', 'Stok barang berhasil diupdate dan log inventory dicatat.');
     }
 
     // Update Status Order

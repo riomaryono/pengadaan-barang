@@ -42,15 +42,43 @@
                                 </ul>
                             </td>
                             <td>
-                                <span class="badge bg-warning">Pending</span>
+                            @php
+                                $status = $do->warehouse_status;
+                                $badgeColors = [
+                                    'pending' => 'bg-warning',
+                                    'prepared' => 'bg-info',
+                                    'shipped' => 'bg-primary',
+                                    'delivered' => 'bg-success',
+                                ];
+                                $labels = [
+                                    'pending' => 'Pending',
+                                    'prepared' => 'Prepared',
+                                    'shipped' => 'Shipped',
+                                    'delivered' => 'Delivered',
+                                ];
+                            @endphp
+
+                            <span class="badge {{ $badgeColors[$status] ?? 'bg-secondary' }}">
+                                {{ $labels[$status] ?? ucfirst($status) }}
+                            </span>
                             </td>
                             <td>
-                                <form action="{{ route('warehouse.prepare', $do->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="btn btn-sm btn-primary">
-                                        <i class="bi bi-check-circle"></i> Siapkan Barang
-                                    </button>
-                                </form>
+                                @if ($do->warehouse_status == 'pending')
+                                    <form action="{{ route('warehouse.prepare', $do->id) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-check-circle"></i> Siapkan Barang
+                                        </button>
+                                    </form>
+                                @elseif ($do->warehouse_status == 'prepared')
+                                    <form action="{{ route('warehouse.deliver', $do->id) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            <i class="bi bi-truck"></i> Serahkan ke Customer
+                                        </button>
+                                    </form>
+                                @endif
                             </td>
                         </tr>
                         @endforeach

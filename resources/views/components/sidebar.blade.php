@@ -67,15 +67,6 @@
                       <li class="submenu-item {{ Request::is('user*') ? 'active' : '' }} ">
                           <a href="/user" class="submenu-link">User</a>
                       </li>
-
-                      <li class="submenu-item {{ Request::is('menu2*') ? 'active' : '' }} ">
-                          <a href="#" class="submenu-link">Admin</a>
-                      </li>
-
-                      <li class="submenu-item {{ Request::is('menu1*') ? 'active' : '' }} ">
-                          <a href="#" class="submenu-link">Customer</a>
-                      </li>
-
                   </ul>
 
               </li>
@@ -118,9 +109,7 @@
                     </li>
 
                     {{-- Barang Masuk --}}
-                    <li class="submenu-item {{ Request::is('admin-marketing/incoming-products') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.incoming_products') }}" class="submenu-link">Barang Masuk</a>
-                    </li>
+                  
 
                 </ul>
             </li>
@@ -137,9 +126,17 @@
                         <a href="{{ route('warehouse.index') }}" class="submenu-link">Dashboard</a>
                     </li>
 
+                    {{-- <li class="submenu-item {{ Request::is('warehouse/orders') ? 'active' : '' }}">
+                        <a href="{{ route('warehouse.orders') }}" class="submenu-link">Daftar Purchase Order</a>
+                    </li> --}}
+
                     {{-- Barang Masuk --}}
                     <li class="submenu-item {{ Request::is('warehouse/incoming/create') ? 'active' : '' }}">
                         <a href="{{ route('warehouse.incoming.create') }}" class="submenu-link">Tambah Barang Masuk</a>
+                    </li>
+
+                    <li class="submenu-item {{ Request::is('admin-marketing/incoming-products') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.incoming_products') }}" class="submenu-link">Barang Masuk</a>
                     </li>
 
                     {{-- Riwayat Inventory --}}

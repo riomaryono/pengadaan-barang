@@ -20,7 +20,7 @@
   <label for="role" class="required">Role</label>
   <select class="form-select mt-2 select2 @error('role') is-invalid @enderror" name="role" id="role" data-width="100%" required>
     <option value=""></option>
-    @foreach (['admin','customer'] as $role)
+    @foreach (['admin','sales','marketing','gudang','manager','purchasing','finance'] as $role)
       <option value="{{ $role }}" {{ old('role') == $role ? 'selected' : '' }}>{{ $role }}</option>
     @endforeach
   </select>

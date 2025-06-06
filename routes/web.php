@@ -86,6 +86,8 @@ Route::middleware(['auth'])->prefix('warehouse')->name('warehouse.')->group(func
     Route::get('/', [WarehouseController::class, 'index'])->name('index');
     Route::post('prepare/{deliveryOrder}', [WarehouseController::class, 'prepareDelivery'])->name('prepare');
     Route::post('ship/{deliveryOrder}', [WarehouseController::class, 'shipDelivery'])->name('ship');
+    Route::patch('deliver/{deliveryOrder}', [WarehouseController::class, 'deliverToCustomer'])->name('deliver');
+    Route::get('orders', [PurchasingController::class, 'orders'])->name('orders');
 
     // Barang Masuk
     Route::get('incoming/create', [WarehouseController::class, 'createIncoming'])->name('incoming.create');

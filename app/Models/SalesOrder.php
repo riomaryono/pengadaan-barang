@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SalesOrder extends Model
 {
     use HasFactory, SoftDeletes;
+    const STATUS_COMPLETED = 'completed';
+
 
     protected $fillable = [
         'order_number',

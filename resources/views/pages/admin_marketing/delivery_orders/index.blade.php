@@ -37,11 +37,36 @@
                                 <td>{{ $do->salesOrder->customer->name }}</td>
                                 <td>{{ $do->delivery_date->format('d M Y') }}</td>
                                 <td>{{ $do->driver_name }}</td>
-                                <td>
-                                    <span class="badge bg-{{ $do->status == 'draft' ? 'secondary' : ($do->status == 'processed' ? 'info' : ($do->status == 'shipped' ? 'primary' : 'success')) }}">
-                                        {{ ucfirst($do->status) }}
-                                    </span>
+                               <td>
+                                    @php
+                                        if ($do->warehouse_status === 'delivered') {
+                                            $label = 'Delivered to Customer';
+                                            $color = 'success';
+                                        } else {
+                                            switch ($do->status) {
+                                                case 'draft':
+                                                    $label = 'Draft';
+                                                    $color = 'secondary';
+                                                    break;
+                                                case 'processed':
+                                                    $label = 'Processed';
+                                                    $color = 'info';
+                                                    break;
+                                                case 'shipped':
+                                                    $label = 'Shipped';
+                                                    $color = 'primary';
+                                                    break;
+                                                default:
+                                                    $label = ucfirst($do->status);
+                                                    $color = 'secondary';
+                                                    break;
+                                            }
+                                        }
+                                    @endphp
+
+                                    <span class="badge bg-{{ $color }}">{{ $label }}</span>
                                 </td>
+
                                 <td>
                                     <a href="{{ route('admin_marketing.delivery_orders.show', $do->id) }}" class="btn btn-sm btn-info">
                                         <i class="bi bi-eye"></i>
