@@ -89,7 +89,7 @@ class PurchasingController extends Controller
     public function print(PurchaseOrder $purchaseOrder)
     {
         $purchaseOrder->load(['vendor', 'purchaseRequest.salesOrder', 'user']);
-        $pdf = \PDF::loadView('purchasing.print', compact('purchaseOrder'));
+        $pdf = \PDF::loadView('pages.purchasing.print', compact('purchaseOrder'));
         return $pdf->stream('PO-' . $purchaseOrder->po_number . '.pdf');
     }
 

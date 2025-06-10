@@ -10,6 +10,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use PDF;
 
 class AdminMarketingController extends Controller
 {
@@ -255,4 +256,17 @@ class AdminMarketingController extends Controller
         $deliveryOrder->load(['salesOrder.customer', 'user']);
         return view('pages.admin_marketing.delivery_orders.show', compact('deliveryOrder'));
     }
+
+
+
+    public function showDeliveryOrderPdf(DeliveryOrder $deliveryOrder)
+    {
+        $deliveryOrder->load(['salesOrder.customer', 'user']);
+
+        $pdf = PDF::loadView('pages.admin_marketing.delivery_orders.pdf', compact('deliveryOrder'));
+
+        // Tampilkan inline di browser
+        return $pdf->stream('Surat_Jalan_' . $deliveryOrder->do_number . '.pdf');
+    }
+
 }

@@ -43,201 +43,66 @@
           </div>
       </div>
       <div class="sidebar-menu">
-          <ul class="menu">
+          @php
+    $role = auth()->user()->role; // pastikan field 'role' ada di tabel users
+@endphp
 
-              {{-- <li class="sidebar-title">Menu</li> --}}
+<ul class="menu">
 
-              <li class="sidebar-item  {{ Request::is('dashboard*') ? 'active' : '' }}">
-                  <a href="/dashboard" class='sidebar-link'>
-                      <i class="bi bi-grid-fill"></i>
-                      <span>Dashboard</span>
-                  </a>
-              </li>
+    <li class="sidebar-item {{ Request::is('dashboard*') ? 'active' : '' }}">
+        <a href="/dashboard" class='sidebar-link'>
+            <i class="bi bi-grid-fill"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
 
-              <li class="sidebar-item has-sub {{ Request::is('user*') |
-                    Request::is('menu2*') |
-                    Request::is('menu3*') ? 'active' : '' }} ">
-                  <a href="#" class='sidebar-link'>
-                      <i class="bi bi-person-fill"></i>
-                      <span>Data User</span>
-                  </a>
+    @if($role === 'admin')
+        {{-- Tampilkan semua menu untuk admin --}}
+        @include('partials.menu-user')
+        @include('partials.menu-sales')
+        @include('partials.menu-marketing')
+        @include('partials.menu-gudang')
+        @include('partials.menu-manager')
+        @include('partials.menu-purchasing')
+        @include('partials.menu-finance')
+    @else
+        @if($role === 'sales')
+            @include('partials.menu-sales')
+        @endif
 
-                  <ul class="submenu ">
+        @if($role === 'marketing')
+            @include('partials.menu-marketing')
+        @endif
 
-                      <li class="submenu-item {{ Request::is('user*') ? 'active' : '' }} ">
-                          <a href="/user" class="submenu-link">User</a>
-                      </li>
-                  </ul>
+        @if($role === 'gudang')
+            @include('partials.menu-gudang')
+        @endif
 
-              </li>
+        @if($role === 'manager')
+            @include('partials.menu-manager')
+        @endif
 
-              <li class="sidebar-item has-sub {{ Request::is('sales/orders*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-bag-fill"></i>
-                    <span>Sales Orders</span>
-                </a>
-                <ul class="submenu">
-                    <li class="submenu-item {{ Request::is('sales/orders') ? 'active' : '' }}">
-                        <a href="{{ route('sales.orders.index') }}" class="submenu-link">Daftar Orders</a>
-                    </li>
-                    <li class="submenu-item">
-                        <a href="{{ route('sales.orders.create') }}" class="submenu-link">Buat Order</a>
-                    </li>
-                </ul>
-            </li>
+        @if($role === 'purchasing')
+            @include('partials.menu-purchasing')
+        @endif
 
-            <li class="sidebar-item has-sub {{ Request::is('admin-marketing/*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-briefcase-fill"></i>
-                    <span>Admin Marketing</span>
-                </a>
-                <ul class="submenu">
+        @if($role === 'finance')
+            @include('partials.menu-finance')
+        @endif
 
-                    {{-- Verifikasi Stock --}}
-                    <li class="submenu-item {{ Request::is('admin-marketing/verify-stock') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.verify_stock') }}" class="submenu-link">Verifikasi Stok</a>
-                    </li>
+        @if($role === 'admin') {{-- Khusus jika masih perlu tampilkan Data User untuk selain admin --}}
+            @include('partials.menu-user')
+        @endif
+    @endif
 
-                    {{-- Surat Jalan --}}
-                    <li class="submenu-item {{ Request::is('admin-marketing/delivery-orders') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.delivery_orders.index') }}" class="submenu-link">Surat Jalan</a>
-                    </li>
+    <li class="sidebar-item {{ Request::is('profile*') ? 'active' : '' }}">
+        <a href="/profile/show" class='sidebar-link'>
+            <i class="bi bi-gear-fill"></i>
+            <span>Profile</span>
+        </a>
+    </li>
+</ul>
 
-                    {{-- Purchase Request --}}
-                    <li class="submenu-item {{ Request::is('admin-marketing/purchase-requests') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.purchase_requests.index') }}" class="submenu-link">Purchase Request</a>
-                    </li>
-
-                    {{-- Barang Masuk --}}
-                  
-
-                </ul>
-            </li>
-
-            <li class="sidebar-item has-sub {{ Request::is('warehouse*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-box-seam"></i>
-                    <span>Gudang (Warehouse)</span>
-                </a>
-                <ul class="submenu">
-
-                    {{-- Dashboard & Surat Jalan --}}
-                    <li class="submenu-item {{ Request::is('warehouse') ? 'active' : '' }}">
-                        <a href="{{ route('warehouse.index') }}" class="submenu-link">Dashboard</a>
-                    </li>
-
-                    {{-- <li class="submenu-item {{ Request::is('warehouse/orders') ? 'active' : '' }}">
-                        <a href="{{ route('warehouse.orders') }}" class="submenu-link">Daftar Purchase Order</a>
-                    </li> --}}
-
-                    {{-- Barang Masuk --}}
-                    <li class="submenu-item {{ Request::is('warehouse/incoming/create') ? 'active' : '' }}">
-                        <a href="{{ route('warehouse.incoming.create') }}" class="submenu-link">Tambah Barang Masuk</a>
-                    </li>
-
-                    <li class="submenu-item {{ Request::is('admin-marketing/incoming-products') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.incoming_products') }}" class="submenu-link">Barang Masuk</a>
-                    </li>
-
-                    {{-- Riwayat Inventory --}}
-                    <li class="submenu-item {{ Request::is('warehouse/logs') ? 'active' : '' }}">
-                        <a href="{{ route('warehouse.logs') }}" class="submenu-link">Riwayat Inventory</a>
-                    </li>
-
-                </ul>
-            </li>
-
-
-            <li class="sidebar-item has-sub {{ Request::is('gm*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-person-badge-fill"></i>
-                    <span>GM Panel</span>
-                </a>
-                <ul class="submenu">
-
-                    {{-- Dashboard --}}
-                    <li class="submenu-item {{ Request::is('gm') ? 'active' : '' }}">
-                        <a href="{{ route('gm.dashboard') }}" class="submenu-link">Dashboard</a>
-                    </li>
-
-                    {{-- Purchase Request Approval --}}
-                    <li class="submenu-item {{ Request::is('gm/purchase-requests') ? 'active' : '' }}">
-                        <a href="{{ route('gm.purchase_requests') }}" class="submenu-link">Purchase Request</a>
-                    </li>
-                </ul>
-            </li>
-
-            <li class="sidebar-item has-sub {{ Request::is('purchasing*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-cart-check-fill"></i>
-                    <span>Purchasing</span>
-                </a>
-                <ul class="submenu">
-
-                    {{-- Dashboard Purchasing --}}
-                    <li class="submenu-item {{ Request::is('purchasing') ? 'active' : '' }}">
-                        <a href="{{ route('purchasing.index') }}" class="submenu-link">Dashboard</a>
-                    </li>
-
-                    {{-- Purchase Orders --}}
-                    <li class="submenu-item {{ Request::is('purchasing/orders') ? 'active' : '' }}">
-                        <a href="{{ route('purchasing.orders') }}" class="submenu-link">Daftar Purchase Order</a>
-                    </li>
-
-                </ul>
-            </li>
-
-             <li class="sidebar-item has-sub {{ Request::is('finance*') ? 'active' : '' }}">
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-cash-stack"></i>
-                    <span>Finance</span>
-                </a>
-                <ul class="submenu">
-
-                    {{-- Daftar Invoice --}}
-                    <li class="submenu-item {{ Request::is('finance/invoices*') ? 'active' : '' }}">
-                        <a href="{{ route('finance.delivery_orders') }}" class="submenu-link">
-                            Surat Jalan
-                        </a>
-                    </li>
-
-                    <li class="submenu-item {{ Request::is('finance/invoices*') ? 'active' : '' }}">
-                        <a href="{{ route('finance.invoices') }}" class="submenu-link">
-                            <i class="bi bi-receipt"></i> Invoice
-                        </a>
-                    </li>
-
-                    {{-- Daftar Pembayaran --}}
-                    <li class="submenu-item {{ Request::is('finance/payments') ? 'active' : '' }}">
-                        <a href="{{ route('finance.payments.index') }}" class="submenu-link">
-                            <i class="bi bi-credit-card-2-front"></i> Pembayaran
-                        </a>
-                    </li>
-
-                    {{-- Input Pembayaran --}}
-                    <li class="submenu-item {{ Request::is('finance/payments/create') ? 'active' : '' }}">
-                        <a href="{{ route('finance.payments.create') }}" class="submenu-link">
-                            <i class="bi bi-wallet2"></i> Input Pembayaran
-                        </a>
-                    </li>
-
-                    {{-- Laporan Keuangan --}}
-                    <li class="submenu-item {{ Request::is('finance/reports*') ? 'active' : '' }}">
-                        <a href="{{ route('finance.reports') }}" class="submenu-link">
-                            <i class="bi bi-graph-up"></i> Laporan
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-              <li class="sidebar-item  {{ Request::is('profile*') ? 'active' : '' }}">
-                <a href="/profile/show" class='sidebar-link'>
-                    <i class="bi bi-gear-fill"></i>
-                    <span>Profile</span>
-                </a>
-              </li>
-
-          </ul>
       </div>
   </div>
 </div>

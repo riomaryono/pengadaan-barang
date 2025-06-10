@@ -76,6 +76,14 @@
                         </form>
                         @endif
 
+                        <a href="{{ route('admin_marketing.delivery_orders.pdf_view', $deliveryOrder->id) }}"
+                        class="btn btn-sm btn-primary"
+                        target="_blank">
+                            Lihat PDF
+                        </a>
+
+
+
                         <a href="{{ route('admin_marketing.delivery_orders.index') }}" class="btn btn-light">
                             <i class="bi bi-arrow-left"></i> Kembali ke Daftar
                         </a>

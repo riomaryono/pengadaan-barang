@@ -91,4 +91,26 @@ class FinanceController extends Controller
         return view('pages.finance.invoices.show', compact('invoice'));
     }
 
+    public function allInvoices()
+    {
+        $invoices = Invoice::with(['deliveryOrder.salesOrder.customer'])
+            ->orderBy('invoice_date', 'desc')
+            ->paginate(10);
+
+        return view('pages.finance.invoices.index', compact('invoices'));
+    }
+
+    public function printInvoice($invoiceId)
+    {
+        $invoice = Invoice::with(['deliveryOrder.salesOrder.customer', 'payments'])->findOrFail($invoiceId);
+
+        $pdf = PDF::loadView('pages.finance.invoices.print', compact('invoice'));
+
+        // Untuk menampilkan PDF langsung di browser
+        return $pdf->stream('Invoice-' . $invoice->invoice_number . '.pdf');
+
+        // Jika kamu ingin download:
+        // return $pdf->download('Invoice-' . $invoice->invoice_number . '.pdf');
+    }
+
 }

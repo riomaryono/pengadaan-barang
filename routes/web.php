@@ -66,6 +66,10 @@ Route::middleware(['auth'])->prefix('admin-marketing')->name('admin_marketing.')
     Route::post('delivery-orders/store/{order}', [AdminMarketingController::class, 'storeDeliveryOrder'])->name('store_delivery_order');
     Route::get('delivery-orders', [AdminMarketingController::class, 'deliveryOrders'])->name('delivery_orders.index');
     Route::get('delivery-orders/{deliveryOrder}', [AdminMarketingController::class, 'showDeliveryOrder'])->name('delivery_orders.show');
+    Route::get('/admin/delivery-orders/{deliveryOrder}/pdf/view', [AdminMarketingController::class, 'showDeliveryOrderPdf'])
+        ->name('delivery_orders.pdf_view');
+
+
     
     // Purchase Request
     Route::get('purchase-requests/create/{order}', [AdminMarketingController::class, 'createPurchaseRequest'])->name('create_purchase_request');
@@ -128,11 +132,13 @@ Route::middleware(['auth'])->prefix('purchasing')->name('purchasing.')->group(fu
 
 Route::prefix('finance')->name('finance.')->middleware(['auth'])->group(function () {
     // Invoice
-    Route::get('/invoices', [FinanceController::class, 'invoices'])->name('invoices');
+    Route::get('/invoices', [FinanceController::class, 'allinvoices'])->name('invoices');
     Route::get('/invoices/{invoice}', [FinanceController::class, 'showInvoice'])->name('invoices.show');
     Route::get('/invoices/{invoice}/print', [FinanceController::class, 'printInvoice'])->name('invoices.print');
     Route::get('/invoices/create/{deliveryOrder}', [FinanceController::class, 'createInvoice'])->name('invoices.create');
     Route::post('/invoices/create/{deliveryOrder}', [FinanceController::class, 'storeInvoice'])->name('invoices.store');
+
+
 
     // Pembayaran
     Route::get('/payments', [FinanceController::class, 'payments'])->name('payments.index');
