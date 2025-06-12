@@ -13,10 +13,13 @@ class SalesOrderController extends Controller
 {
     public function index()
     {
-        $salesOrders = SalesOrder::with(['customer', 'user'])
-            ->where('user_id', Auth::id())
-            ->orderBy('created_at', 'desc')
-            ->paginate(10);
+        $query = SalesOrder::with(['customer', 'user'])->orderBy('created_at', 'desc');
+
+        if (Auth::user()->role !== 'admin') {
+            $query->where('user_id', Auth::id());
+        }
+
+        $salesOrders = $query->paginate(10);
 
         return view('pages.sales.orders.index', compact('salesOrders'));
     }

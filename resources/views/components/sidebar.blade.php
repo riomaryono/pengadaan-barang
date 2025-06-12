@@ -68,6 +68,7 @@
     @else
         @if($role === 'sales')
             @include('partials.menu-sales')
+            @include('partials.menu-user')
         @endif
 
         @if($role === 'marketing')

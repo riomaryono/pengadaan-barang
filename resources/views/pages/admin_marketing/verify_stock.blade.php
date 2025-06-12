@@ -21,6 +21,7 @@
                         <thead>
                             <tr>
                                 <th>Order #</th>
+                                <th>Nama Sales</th>
                                 <th>Customer</th>
                                 <th>Tanggal Order</th>
                                 <th>Items</th>
@@ -32,6 +33,7 @@
                             @foreach($pendingOrders as $order)
                             <tr>
                                 <td>{{ $order->order_number }}</td>
+                                <td>{{ $order->user->name }}</td>
                                 <td>{{ $order->customer->name }}</td>
                                 <td>{{ $order->order_date->format('d M Y') }}</td>
                                 <td>

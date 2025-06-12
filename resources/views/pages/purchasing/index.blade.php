@@ -23,7 +23,6 @@
                             <th>No. PR</th>
                             <th>No. Order</th>
                             <th>Customer</th>
-                            <th>Tanggal Disetujui</th>
                             <th>Items</th>
                             <th>Aksi</th>
                         </tr>

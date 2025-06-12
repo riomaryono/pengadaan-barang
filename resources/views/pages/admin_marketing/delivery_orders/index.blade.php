@@ -71,7 +71,7 @@
                                     <a href="{{ route('admin_marketing.delivery_orders.show', $do->id) }}" class="btn btn-sm btn-info">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    <a href="#" class="btn btn-sm btn-warning">
+                                    <a href="{{ route('admin_marketing.delivery_orders.pdf_view', $do->id) }}" class="btn btn-sm btn-warning">
                                         <i class="bi bi-printer"></i>
                                     </a>
                                 </td>

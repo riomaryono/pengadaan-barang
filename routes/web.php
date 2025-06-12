@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminMarketingController;
 use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\GMController;
 use App\Http\Controllers\PurchasingController;
 use App\Http\Controllers\FinanceController;
@@ -37,6 +38,9 @@ Route::middleware('auth')->group(function(){
   Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
   Route::get('/dashboard', DashboardController::class)->name('dashboard.index');
+
+Route::resource('customers', CustomerController::class);
+
   Route::resource('/user', UserController::class);
 
 
@@ -78,7 +82,7 @@ Route::middleware(['auth'])->prefix('admin-marketing')->name('admin_marketing.')
     Route::get('purchase-requests/{purchaseRequest}', [AdminMarketingController::class, 'showPurchaseRequest'])->name('purchase_requests.show');
     
     // Barang Masuk
-    Route::get('incoming-products', [AdminMarketingController::class, 'incomingProducts'])->name('incoming_products');
+   
     Route::post('process-incoming/{purchaseRequest}', [AdminMarketingController::class, 'processIncomingProducts'])->name('process_incoming');
     
     // Update Status Order
@@ -96,6 +100,7 @@ Route::middleware(['auth'])->prefix('warehouse')->name('warehouse.')->group(func
     // Barang Masuk
     Route::get('incoming/create', [WarehouseController::class, 'createIncoming'])->name('incoming.create');
     Route::post('incoming/store', [WarehouseController::class, 'storeIncoming'])->name('incoming.store');
+     Route::get('incoming-products', [AdminMarketingController::class, 'incomingProducts'])->name('incoming_products');
 
     // Riwayat Inventory
     Route::get('logs', [WarehouseController::class, 'inventoryLogs'])->name('logs');

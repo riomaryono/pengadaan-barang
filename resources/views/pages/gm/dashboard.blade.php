@@ -36,7 +36,7 @@
                     <div class="card-body">
                         <h6>Nilai Inventory</h6>
                         <h2>Rp {{ number_format($inventoryValue, 2) }}</h2>
-                        <a href="{{ route('gm.inventory_report') }}" class="btn btn-sm btn-info">Stok</a>
+                       
                     </div>
                 </div>
             </div>

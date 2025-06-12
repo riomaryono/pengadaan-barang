@@ -18,25 +18,5 @@
                         </a>
                     </li>
 
-                    {{-- Daftar Pembayaran --}}
-                    <li class="submenu-item {{ Request::is('finance/payments') ? 'active' : '' }}">
-                        <a href="{{ route('finance.payments.index') }}" class="submenu-link">
-                            <i class="bi bi-credit-card-2-front"></i> Pembayaran
-                        </a>
-                    </li>
-
-                    {{-- Input Pembayaran --}}
-                    <li class="submenu-item {{ Request::is('finance/payments/create') ? 'active' : '' }}">
-                        <a href="{{ route('finance.payments.create') }}" class="submenu-link">
-                            <i class="bi bi-wallet2"></i> Input Pembayaran
-                        </a>
-                    </li>
-
-                    {{-- Laporan Keuangan --}}
-                    <li class="submenu-item {{ Request::is('finance/reports*') ? 'active' : '' }}">
-                        <a href="{{ route('finance.reports') }}" class="submenu-link">
-                            <i class="bi bi-graph-up"></i> Laporan
-                        </a>
-                    </li>
                 </ul>
             </li>

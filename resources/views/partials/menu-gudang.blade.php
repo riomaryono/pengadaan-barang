@@ -20,8 +20,8 @@
                         <a href="{{ route('warehouse.incoming.create') }}" class="submenu-link">Tambah Barang Masuk</a>
                     </li>
 
-                    <li class="submenu-item {{ Request::is('admin-marketing/incoming-products') ? 'active' : '' }}">
-                        <a href="{{ route('admin_marketing.incoming_products') }}" class="submenu-link">Barang Masuk</a>
+                    <li class="submenu-item">
+                        <a href="{{ route('warehouse.incoming_products') }}" class="submenu-link">Barang Masuk</a>
                     </li>
 
                     {{-- Riwayat Inventory --}}
