@@ -10,6 +10,8 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\GMController;
 use App\Http\Controllers\PurchasingController;
 use App\Http\Controllers\FinanceController;
+use App\Http\Controllers\SalesOrderController;
+use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -39,10 +41,13 @@ Route::middleware('auth')->group(function(){
 
   Route::get('/dashboard', DashboardController::class)->name('dashboard.index');
 
-Route::resource('customers', CustomerController::class);
+  Route::resource('customers', CustomerController::class);
 
   Route::resource('/user', UserController::class);
 
+  Route::get('/sales/orders/{order}/print', [SalesOrderController::class, 'print'])->name('sales.orders.print');
+
+  Route::resource('vendors', VendorController::class);
 
   Route::prefix('/profile')->group(function(){
     Route::get('/show', [ProfileController::class, 'index'])->name('profile.show');

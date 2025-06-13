@@ -8,9 +8,25 @@ use App\Models\Customer;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SalesOrderController extends Controller
 {
+
+    
+
+    public function print(SalesOrder $order)
+    {
+        if ($order->user_id != Auth::id() && Auth::user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $order->load(['customer', 'user', 'items.product']);
+
+        $pdf = Pdf::loadView('pdf.sales_order', compact('order'));
+        return $pdf->stream('sales_order_' . $order->id . '.pdf');
+    }
+
     public function index()
     {
         $query = SalesOrder::with(['customer', 'user'])->orderBy('created_at', 'desc');

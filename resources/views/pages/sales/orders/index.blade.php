@@ -60,6 +60,12 @@
                                         <a href="{{ route('sales.orders.show', $order->id) }}" class="btn btn-sm btn-info" title="View">
                                             <i class="bi bi-eye"></i>
                                         </a>
+
+                                        {{-- Tombol Print --}}
+                                        <a href="{{ route('sales.orders.print', $order->id) }}" class="btn btn-sm btn-secondary" title="Print" target="_blank">
+                                            <i class="bi bi-printer"></i>
+                                        </a>
+
                                         @if($order->status == 'draft')
                                         <a href="{{ route('sales.orders.edit', $order->id) }}" class="btn btn-sm btn-warning" title="Edit">
                                             <i class="bi bi-pencil"></i>
@@ -71,6 +77,7 @@
                                             </button>
                                         </form>
                                         @endif
+
                                         @if(in_array($order->status, ['draft', 'submitted']))
                                         <form action="{{ route('sales.orders.cancel', $order->id) }}" method="POST" style="display: inline;">
                                             @csrf
@@ -85,7 +92,10 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $salesOrders->links() }}
+                    <div class="mt-3 justify-content-center">
+                        {{ $salesOrders->links('pagination::bootstrap-5') }}
+                    </div>
+
                 </div>
             </div>
         </section>

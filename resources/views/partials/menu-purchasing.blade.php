@@ -17,3 +17,10 @@
 
                 </ul>
             </li>
+        {{-- Vendor Menu --}}
+        <li class="sidebar-item {{ request()->is('vendors*') ? 'active' : '' }}">
+            <a href="{{ route('vendors.index') }}" class='sidebar-link'>
+                <i class="bi bi-people-fill"></i>
+                <span>Vendors</span>
+            </a>
+        </li>
