@@ -26,6 +26,11 @@
                         </div>
 
                         <div class="form-group mb-3">
+                            <label for="npwp">NPWP</label>
+                            <input type="text" id="npwp" name="npwp" class="form-control" value="{{ old('npwp') }}">
+                        </div>
+
+                        <div class="form-group mb-3">
                             <label for="phone">Telepon</label>
                             <input type="text" id="phone" name="phone" class="form-control" value="{{ old('phone') }}">
                         </div>

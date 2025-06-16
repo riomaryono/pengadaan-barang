@@ -21,7 +21,10 @@
                     </li>
 
                     {{-- Barang Masuk --}}
-                  
+                   {{-- Sales History --}}
+                    <li class="submenu-item {{ Request::is('admin-marketing/sales-history') || Request::is('admin-marketing/sales-history/print') ? 'active' : '' }}">
+                        <a href="{{ route('admin_marketing.sales.history') }}" class="submenu-link">Sales History</a>
+                    </li>
 
                 </ul>
             </li>

@@ -12,3 +12,11 @@
                     </li>
                 </ul>
             </li>
+
+            {{-- Product Menu --}}
+<li class="sidebar-item {{ request()->is('products*') ? 'active' : '' }}">
+    <a href="{{ route('products.index') }}" class='sidebar-link'>
+        <i class="bi bi-box-seam"></i>
+        <span>Products</span>
+    </a>
+</li>

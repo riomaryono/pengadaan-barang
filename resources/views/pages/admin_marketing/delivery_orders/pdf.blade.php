@@ -57,8 +57,8 @@
         <td width="50%">
             <strong>No. Surat Jalan:</strong> {{ $deliveryOrder->do_number }}<br>
             <strong>Tanggal:</strong> {{ $deliveryOrder->delivery_date->format('d-m-Y') }}<br>
-            <strong>No. PO:</strong> {{ $deliveryOrder->salesOrder->po_number ?? '-' }}<br>
-            <strong>Marketing:</strong> {{ $deliveryOrder->salesOrder->marketing_name ?? '-' }}<br>
+            <strong>No. PO:</strong> {{ $deliveryOrder->salesOrder->order_number ?? '-' }}<br>
+            <strong>Marketing:</strong> {{ $deliveryOrder->user->name ?? '-' }}<br>
             <strong>Pengiriman:</strong> Delivery<br>
         </td>
         <td>
@@ -99,32 +99,32 @@
     <tr>
         <td>
             <div class="signature-box">
-                <strong><u>Diserahkan</u></strong><br><em>PIC Inventory</em><br><br><br>Nama Jelas
+                <strong><u>Diserahkan</u></strong><br><em>PIC Inventory</em><br><br><br><br>Nama Jelas
             </div>
         </td>
         <td>
             <div class="signature-box">
-                <strong><u>Diketahui</u></strong><br><em>Kepala Gudang</em><br><br>Aji<br>Nama Jelas
+                <strong><u>Diketahui</u></strong><br><em>Kepala Gudang</em><br><br><br>Aji<br>Nama Jelas
             </div>
         </td>
         <td>
             <div class="signature-box">
-                <strong><u>Pengemudi</u></strong><br>{{ $deliveryOrder->driver_name }}<br><br>Nama Jelas
+                <strong><u>Pengemudi</u></strong><br><br><br><br>{{ $deliveryOrder->driver_name }}<br>Nama Jelas
             </div>
         </td>
         <td>
             <div class="signature-box">
-                <strong><u>Security</u></strong><br><br>Hendra<br>Nama Jelas
+                <strong><u>Security</u></strong><br><br><br><br>Hendra<br>Nama Jelas
             </div>
         </td>
         <td>
             <div class="signature-box">
-                <strong><u>Disetujui</u></strong><br><br>Mario<br>Nama Jelas
+                <strong><u>Disetujui</u></strong><br><br><br><br>Mario<br>Nama Jelas
             </div>
         </td>
         <td>
             <div class="signature-box">
-                <strong><u>Diterima oleh</u></strong><br><br><br>Nama Jelas
+                <strong><u>Diterima oleh</u></strong><br><br><br><br><br>Nama Jelas
             </div>
         </td>
     </tr>

@@ -72,8 +72,8 @@
             <td><strong>DATE</strong>: {{ $invoice->invoice_date->format('d/m/Y') }}</td>
         </tr>
         <tr>
-            <td colspan="2"><strong>NO. PO</strong>: {{ $invoice->deliveryOrder->salesOrder->po_number ?? '-' }}</td>
-            <td><strong>SALESMAN</strong>: {{ $invoice->deliveryOrder->salesOrder->salesperson ?? '-' }}</td>
+            <td colspan="2"><strong>NO. PO</strong>: {{ $invoice->deliveryOrder->salesOrder->order_number ?? '-' }}</td>
+            <td><strong>SALESMAN</strong>: {{ $invoice->deliveryOrder->salesOrder->user->name ?? '-' }}</td>
         </tr>
         <tr>
             <td colspan="2"><strong>ALAMAT</strong>: {{ $invoice->customer->address }}</td>
@@ -94,16 +94,15 @@
         </thead>
         <tbody>
             @foreach ($invoice->deliveryOrder->items as $item)
-    <tr>
-        <td>{{ $loop->iteration }}</td>
-        <td>{{ $item['product_name'] ?? '-' }}</td>
-        <td>{{ $item['quantity'] }}</td>
-        <td>{{ number_format($item['unit_price'], 0, ',', '.') }}</td>
-        <td>{{ number_format($item['quantity'] * $item['unit_price'], 0, ',', '.') }}</td>
-        <td>{{ $item['product_code'] ?? '-' }}</td>
-    </tr>
-@endforeach
-
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $item['product_name'] ?? '-' }}</td>
+                    <td>{{ $item['quantity'] }}</td>
+                    <td>{{ number_format($item['unit_price'], 0, ',', '.') }}</td>
+                    <td>{{ number_format($item['quantity'] * $item['unit_price'], 0, ',', '.') }}</td>
+                    <td>{{ $item['product_code'] ?? '-' }}</td>
+                </tr>
+            @endforeach
         </tbody>
     </table>
 
@@ -117,7 +116,7 @@
             <td colspan="2">{{ number_format($invoice->total_amount, 0, ',', '.') }}</td>
         </tr>
         <tr>
-            <td class="no-border" colspan="5">PPN (10%)</td>
+            <td class="no-border" colspan="5">PPN</td>
             <td colspan="2">{{ number_format($invoice->tax_amount, 0, ',', '.') }}</td>
         </tr>
         <tr>
@@ -126,18 +125,14 @@
         </tr>
     </table>
 
-    <div class="say">
-        Say: <strong>"{{ $invoice->grand_total }} Rupiah"</strong>
-    </div>
-
     <table class="signature">
         <tr>
-            <td>Bank : PT. Bank Central Asia, Tbk<br>Account : <br>Account Name : </td>
+            <td>Bank : PT. Bank Central Asia, Tbk<br>Account : 497 366 9969 <br>Account Name : PT MITRA BANGUNAN ABADI </td>
             <td colspan="2" style="">Hormat Kami,<br>PT. Mitra Bangunan Abadi<br>Disetujui Oleh</td>
 
         </tr>
         <tr>
-            <td>Bank : PT. Bank Mandiri, Tbk<br>Account : <br>Account Name : PT.</td>
+            <td>Bank : PT. Bank Mandiri, Tbk<br>Account : 103 00 258 258 33 <br>Account Name : PT MITRA BANGUNAN ABADI</td>
             <td style="padding-top: 50px;">
                 ( Natalia )<br>Finance
             </td>

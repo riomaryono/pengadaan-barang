@@ -27,6 +27,7 @@ class CustomerController extends Controller
             'name'    => 'required|string|max:255',
             'email'   => 'nullable|email|unique:customers,email',
             'phone'   => 'nullable|string|max:20',
+            'npwp'    => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
             'status'  => 'required|in:active,inactive',
         ]);
@@ -55,6 +56,7 @@ class CustomerController extends Controller
             'name'    => 'required|string|max:255',
             'email'   => 'nullable|email|unique:customers,email,' . $customer->id,
             'phone'   => 'nullable|string|max:20',
+            'npwp'    => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
             'status'  => 'required|in:active,inactive',
         ]);
@@ -64,10 +66,47 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')->with('success', 'Customer berhasil diperbarui.');
     }
 
-    // Hapus customer
+    // Hapus customer (soft delete)
     public function destroy(Customer $customer)
     {
         $customer->delete();
         return redirect()->route('customers.index')->with('success', 'Customer berhasil dihapus.');
+    }
+
+    // Tampilkan customer aktif
+    public function active()
+    {
+        $customers = Customer::active()->latest()->paginate(10);
+        return view('pages.customers.index', compact('customers'));
+    }
+
+    // Tampilkan customer non-aktif
+    public function inactive()
+    {
+        $customers = Customer::where('status', 'inactive')->latest()->paginate(10);
+        return view('pages.customers.index', compact('customers'));
+    }
+
+    // Tampilkan customer yang dihapus (trashed)
+    public function trashed()
+    {
+        $customers = Customer::onlyTrashed()->latest()->paginate(10);
+        return view('pages.customers.trashed', compact('customers'));
+    }
+
+    // Restore customer yang dihapus
+    public function restore($id)
+    {
+        $customer = Customer::onlyTrashed()->findOrFail($id);
+        $customer->restore();
+        return redirect()->route('customers.trashed')->with('success', 'Customer berhasil dipulihkan.');
+    }
+
+    // Hapus permanen customer
+    public function forceDelete($id)
+    {
+        $customer = Customer::onlyTrashed()->findOrFail($id);
+        $customer->forceDelete();
+        return redirect()->route('customers.trashed')->with('success', 'Customer berhasil dihapus permanen.');
     }
 }

@@ -12,6 +12,7 @@ use App\Http\Controllers\PurchasingController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\SalesOrderController;
 use App\Http\Controllers\VendorController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +49,7 @@ Route::middleware('auth')->group(function(){
   Route::get('/sales/orders/{order}/print', [SalesOrderController::class, 'print'])->name('sales.orders.print');
 
   Route::resource('vendors', VendorController::class);
+  Route::resource('products', ProductController::class);
 
   Route::prefix('/profile')->group(function(){
     Route::get('/show', [ProfileController::class, 'index'])->name('profile.show');
@@ -78,7 +80,8 @@ Route::middleware(['auth'])->prefix('admin-marketing')->name('admin_marketing.')
     Route::get('/admin/delivery-orders/{deliveryOrder}/pdf/view', [AdminMarketingController::class, 'showDeliveryOrderPdf'])
         ->name('delivery_orders.pdf_view');
 
-
+    Route::get('sales-history', [AdminMarketingController::class, 'salesHistory'])->name('sales.history');
+    Route::get('sales-history/print', [AdminMarketingController::class, 'printSalesHistory'])->name('sales.history.print');
     
     // Purchase Request
     Route::get('purchase-requests/create/{order}', [AdminMarketingController::class, 'createPurchaseRequest'])->name('create_purchase_request');
@@ -121,6 +124,8 @@ Route::middleware(['auth'])->prefix('gm')->name('gm.')->group(function () {
 
     // Reports
     Route::get('sales-report', [GMController::class, 'salesReport'])->name('sales_report');
+    Route::get('sales-history', [GMController::class, 'salesHistory'])->name('sales.history');
+    Route::get('sales-history/print', [GMController::class, 'printSalesHistory'])->name('sales.history.print');
     Route::get('inventory-report', [GMController::class, 'inventoryReport'])->name('inventory_report');
 });
 
@@ -148,6 +153,9 @@ Route::prefix('finance')->name('finance.')->middleware(['auth'])->group(function
     Route::get('/invoices/create/{deliveryOrder}', [FinanceController::class, 'createInvoice'])->name('invoices.create');
     Route::post('/invoices/create/{deliveryOrder}', [FinanceController::class, 'storeInvoice'])->name('invoices.store');
 
+
+    Route::get('sales-history', [FinanceController::class, 'salesHistory'])->name('sales.history');
+    Route::get('sales-history/print', [FinanceController::class, 'printSalesHistory'])->name('sales.history.print');
 
 
     // Pembayaran

@@ -65,17 +65,18 @@
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="tax_amount">Pajak (Rp)</label>
-                                <input type="number" name="tax_amount" id="tax_amount" 
-                                    class="form-control" value="{{ $invoiceData['tax_amount'] }}" min="0" required>
+                                <label for="tax_percentage">Pajak (%)</label>
+                                <input type="number" name="tax_percentage" id="tax_percentage" 
+                                    class="form-control" value="{{ $invoiceData['tax_percentage'] ?? 0 }}" min="0" max="100" step="0.01" required>
+                                <input type="hidden" name="tax_amount" id="tax_amount" value="{{ $invoiceData['tax_amount'] }}">
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="grand_total">Total (Rp)</label>
-                                <input type="text" class="form-control" 
+                                <input type="text" id="grand_total_display" class="form-control" 
                                     value="{{ number_format($deliveryOrder->salesOrder->total_amount + $invoiceData['tax_amount'], 2) }}" readonly>
-                                <input type="hidden" name="grand_total" value="{{ $deliveryOrder->salesOrder->total_amount + $invoiceData['tax_amount'] }}">
+                                <input type="hidden" name="grand_total" id="grand_total" value="{{ $deliveryOrder->salesOrder->total_amount + $invoiceData['tax_amount'] }}">
                             </div>
                         </div>
                     </div>
@@ -105,10 +106,10 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="4" class="text-end">Subtotal</th>
-                                    <th>Rp {{ number_format($deliveryOrder->salesOrder->total_amount, 2) }}</th>
+                                    <th id="subtotal-display">Rp {{ number_format($deliveryOrder->salesOrder->total_amount, 2) }}</th>
                                 </tr>
                                 <tr>
-                                    <th colspan="4" class="text-end">Pajak</th>
+                                    <th colspan="4" class="text-end">Pajak (<span id="tax-percentage-display">{{ $invoiceData['tax_percentage'] ?? 0 }}</span>%)</th>
                                     <th id="tax-display">Rp {{ number_format($invoiceData['tax_amount'], 2) }}</th>
                                 </tr>
                                 <tr>
@@ -135,19 +136,65 @@
     </section>
 </div>
 
-@push('scripts')
+@push('js')
 <script>
     $(document).ready(function() {
-        // Realtime calculate tax and grand total
-        $('#tax_amount').on('input', function() {
-            const tax = parseFloat($(this).val()) || 0;
-            const subtotal = parseFloat({{ $deliveryOrder->salesOrder->total_amount }});
-            const grandTotal = subtotal + tax;
+        // Debug: Log ketika dokumen siap
+        console.log('Document ready');
+        
+        // Dapatkan subtotal dari PHP dengan lebih aman
+        const subtotal = parseFloat("{{ $deliveryOrder->salesOrder->total_amount }}") || 0;
+        console.log('Subtotal:', subtotal);
+        
+        // Format number to Indonesian currency format
+        function formatCurrency(amount) {
+            return 'Rp ' + parseFloat(amount).toLocaleString('id-ID', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Calculate tax and update display
+        function calculateTax() {
+            console.log('Calculating tax...');
             
-            $('#tax-display').text('Rp ' + tax.toLocaleString('id-ID', {minimumFractionDigits: 2}));
-            $('#grand-total-display').text('Rp ' + grandTotal.toLocaleString('id-ID', {minimumFractionDigits: 2}));
-            $('input[name="grand_total"]').val(grandTotal);
-        });
+            const taxPercentage = parseFloat($('#tax_percentage').val()) || 0;
+            console.log('Tax Percentage:', taxPercentage);
+            
+            const taxAmount = subtotal * (taxPercentage / 100);
+            const grandTotal = subtotal + taxAmount;
+            
+            console.log('Tax Amount:', taxAmount);
+            console.log('Grand Total:', grandTotal);
+            
+            // Update hidden inputs
+            $('#tax_amount').val(taxAmount.toFixed(2));
+            $('#grand_total').val(grandTotal.toFixed(2));
+            
+            // Update displays
+            $('#tax-percentage-display').text(taxPercentage.toFixed(2));
+            $('#tax-display').text(formatCurrency(taxAmount));
+            $('#grand-total-display').text(formatCurrency(grandTotal));
+            $('#grand_total_display').val(formatCurrency(grandTotal));
+            
+            console.log('Calculation complete');
+        }
+
+        // Debug: Pastikan elemen tax_percentage ada
+        if ($('#tax_percentage').length) {
+            console.log('Tax percentage element found');
+            
+            // Realtime calculate when tax percentage changes
+            $('#tax_percentage').on('input', function() {
+                console.log('Tax percentage changed:', $(this).val());
+                calculateTax();
+            });
+            
+            // Initial calculation
+            calculateTax();
+        } else {
+            console.error('Tax percentage element not found!');
+        }
     });
 </script>
 @endpush

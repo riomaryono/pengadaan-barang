@@ -15,6 +15,7 @@
     <link rel="shortcut icon" href="/img/logo/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="/mazer/assets/compiled/css/app.css">
     <link rel="stylesheet" href="/mazer/assets/compiled/css/app-dark.css">
+    <link rel="stylesheet" href="/mazer/assets/extensions/choices.js/public/mazer/assets/styles/choices.css">
 
     {{-- Toastify --}}
     <link rel="stylesheet" href="/mazer/assets/extensions/toastify-js/src/toastify.css">
@@ -62,6 +63,7 @@
     <script src="/mazer/assets/static/js/pages/horizontal-layout.js"></script>
     <script src="/mazer/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
     <script src="/mazer/assets/compiled/js/app.js"></script>
+    <script src="/mazer/assets/extensions/choices.js/public/mazer/assets/scripts/choices.js"></script>
 
     {{-- Toastify --}}
     <script src="/mazer/assets/extensions/toastify-js/src/toastify.js"></script>

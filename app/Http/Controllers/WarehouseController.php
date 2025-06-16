@@ -67,8 +67,6 @@ class WarehouseController extends Controller
                 'user_id' => Auth::id(),
                 'type' => 'in',
                 'quantity' => $validated['quantity'],
-                'reference_type' => $validated['reference_type'],
-                'reference_id' => $validated['reference_id'],
                 'notes' => $validated['notes']
             ]);
         });

@@ -32,6 +32,11 @@
                         </div>
 
                         <div class="form-group mb-3">
+                            <label for="npwp">NPWP</label>
+                            <input type="text" id="npwp" name="npwp" class="form-control" value="{{ old('npwp', $customer->npwp) }}">
+                        </div>
+
+                        <div class="form-group mb-3">
                             <label for="address">Alamat</label>
                             <textarea id="address" name="address" class="form-control">{{ old('address', $customer->address) }}</textarea>
                         </div>

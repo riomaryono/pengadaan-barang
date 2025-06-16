@@ -14,6 +14,7 @@ class Customer extends Model
         'name',
         'email',
         'phone',
+        'npwp',
         'address',
         'status'
     ];

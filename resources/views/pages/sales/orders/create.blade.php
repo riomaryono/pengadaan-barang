@@ -71,12 +71,16 @@
                         <div id="order-items">
                             <div class="item-row row mb-3">
                                 <div class="col-md-5">
-                                    <select name="items[0][product_id]" class="form-select product-select" required>
-                                        <option value="">Select Product</option>
-                                        @foreach($products as $product)
-                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">{{ $product->name }} ({{ $product->code }}) - Stock: {{ $product->stock }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="form-group">
+                                        <select name="items[0][product_id]" class="form-select product-select" required>
+                                            <option value="">Select Product</option>
+                                            @foreach($products as $product)
+                                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                                {{ $product->name }} - Stock: {{ $product->stock }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-md-2">
                                     <input type="number" name="items[0][quantity]" class="form-control quantity" min="1" value="1" required>
@@ -110,10 +114,32 @@
     </div>
 @endsection
 
+@push('css')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .select2-container--default .select2-selection--single {
+            height: 38px;
+            padding-top: 5px;
+            border: 1px solid #ced4da;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px;
+        }
+    </style>
+@endpush
+
 @push('js')
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         $(document).ready(function() {
             let itemCount = 1;
+            
+            // Initialize Select2 for the first product select
+            $('.product-select').select2({
+                placeholder: "Search product...",
+                allowClear: false,
+                width: '100%'
+            });
             
             // Add new item row
             $('#add-item').click(function() {
@@ -123,7 +149,9 @@
                             <select name="items[${itemCount}][product_id]" class="form-select product-select" required>
                                 <option value="">Select Product</option>
                                 @foreach($products as $product)
-                                <option value="{{ $product->id }}" data-price="{{ $product->price }}">{{ $product->name }} ({{ $product->code }}) - Stock: {{ $product->stock }}</option>
+                                <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                    {{ $product->name }} - Stock: {{ $product->stock }}
+                                </option>
                                 @endforeach
                             </select>
                         </div>
@@ -141,6 +169,14 @@
                     </div>
                 `;
                 $('#order-items').append(newRow);
+                
+                // Initialize Select2 for the new select element
+                $('#order-items .item-row:last-child .product-select').select2({
+                    placeholder: "Search product...",
+                    allowClear: false,
+                    width: '100%'
+                });
+                
                 itemCount++;
                 
                 // Enable remove buttons if more than one row

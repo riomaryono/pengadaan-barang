@@ -15,6 +15,7 @@
                 <th>Nama</th>
                 <th>Email</th>
                 <th>Telepon</th>
+                <th>Npwp</th>
                 <th>Status</th>
                 <th>Aksi</th>
             </tr>
@@ -25,6 +26,7 @@
                 <td>{{ $customer->name }}</td>
                 <td>{{ $customer->email }}</td>
                 <td>{{ $customer->phone }}</td>
+                <td>{{ $customer->npwp }}</td>
                 <td>{{ ucfirst($customer->status) }}</td>
                 <td>
                     <a href="{{ route('customers.show', $customer) }}" class="btn btn-sm btn-info">Detail</a>

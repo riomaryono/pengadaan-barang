@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PurchaseRequest;
 use App\Models\SalesOrder;
 use App\Models\Product;
+use App\Models\User;
 use App\Models\InventoryLog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -70,5 +71,93 @@ class GMController extends Controller
             ->paginate(20);
 
         return view('pages.gm.inventory_report', compact('products'));
+    }
+
+    // Add this to your GMController
+    public function salesHistory(Request $request)
+    {
+        // Get all sales persons for filter dropdown
+        $salesPersons = User::whereHas('salesOrders')->pluck('name', 'id');
+        
+        // Get all possible statuses for filter dropdown
+        $statuses = [
+            'pending' => 'Pending',
+            'processing' => 'Processing',
+            'delivered' => 'Delivered',
+            'completed' => 'Completed',
+            'cancelled' => 'Cancelled'
+        ];
+
+        // Start building the query
+        $query = SalesOrder::with(['customer', 'user', 'items.product'])
+            ->orderBy('order_date', 'desc');
+
+        // Apply filters if they exist in the request
+        if ($request->filled('sales_person')) {
+            $query->where('user_id', $request->sales_person);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('order_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('order_date', '<=', $request->end_date);
+        }
+
+        $sales = $query->paginate(15);
+
+        return view('pages.gm.sales_history', compact('sales', 'salesPersons', 'statuses'));
+    }
+
+    public function printSalesHistory(Request $request)
+    {
+        // Get all possible statuses for the header
+        $statuses = [
+            'pending' => 'Pending',
+            'processing' => 'Processing',
+            'delivered' => 'Delivered',
+            'completed' => 'Completed',
+            'cancelled' => 'Cancelled'
+        ];
+
+        // Start building the query (same as salesHistory method)
+        $query = SalesOrder::with(['customer', 'user', 'items.product'])
+            ->orderBy('order_date', 'desc');
+
+        // Apply filters (same as salesHistory method)
+        if ($request->filled('sales_person')) {
+            $query->where('user_id', $request->sales_person);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('order_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('order_date', '<=', $request->end_date);
+        }
+
+        // Get all results (no pagination for printing)
+        $sales = $query->get();
+        
+        // Get filter values for the report header
+        $filters = [
+            'sales_person' => $request->sales_person ? User::find($request->sales_person)->name : 'All',
+            'status' => $request->status ? $statuses[$request->status] : 'All',
+            'date_range' => ($request->start_date && $request->end_date) 
+                ? date('d M Y', strtotime($request->start_date)).' - '.date('d M Y', strtotime($request->end_date))
+                : 'All Dates'
+        ];
+
+        return view('pages.gm.print_sales_history', compact('sales', 'filters'));
     }
 }

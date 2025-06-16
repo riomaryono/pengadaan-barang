@@ -54,4 +54,9 @@ class User extends Authenticatable
     {
       return $this->role == 'customer';
     }
+
+    public function salesOrders()
+    {
+        return $this->hasMany(SalesOrder::class, 'user_id');
+    }
 }

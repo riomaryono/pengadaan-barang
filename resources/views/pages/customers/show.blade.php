@@ -14,6 +14,7 @@
                 <div class="card-body">
                     <p><strong>Email:</strong> {{ $customer->email ?? '-' }}</p>
                     <p><strong>Telepon:</strong> {{ $customer->phone ?? '-' }}</p>
+                    <p><strong>Npwp:</strong> {{ $customer->npwp ?? '-' }}</p>
                     <p><strong>Alamat:</strong> {{ $customer->address ?? '-' }}</p>
                     <p><strong>Status:</strong>
                         <span class="badge bg-{{ $customer->status == 'active' ? 'success' : 'danger' }}">

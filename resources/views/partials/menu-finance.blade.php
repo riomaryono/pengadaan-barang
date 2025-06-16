@@ -18,5 +18,10 @@
                         </a>
                     </li>
 
+                    {{-- Sales History --}}
+                    <li class="submenu-item {{ Request::is('finance/sales-history') || Request::is('finance/sales-history/print') ? 'active' : '' }}">
+                        <a href="{{ route('finance.sales.history') }}" class="submenu-link">Sales History</a>
+                    </li>
+
                 </ul>
             </li>
