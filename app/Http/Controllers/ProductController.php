@@ -26,24 +26,35 @@ class ProductController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+     */ public function store(Request $request)
     {
         $request->validate([
-            'code' => 'required|string|max:50|unique:products',
+            'code' => ['required', 'regex:/^[A-Za-z0-9]+$/', 'unique:products,code'],
+
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
-            'unit' => 'required|string|max:20',
+            'unit' => 'required|string',
             'status' => 'required|in:active,inactive',
+        ], [
+            'code.required' => 'Kode produk wajib diisi.',
+            'code.unique' => 'Kode produk sudah digunakan.',
+            'name.required' => 'Nama produk wajib diisi.',
+            'price.numeric' => 'Harga tidak valid.',
+            'price.min' => 'Harga tidak boleh negatif.',
+            'stock.required' => 'Stok wajib diisi.',
+            'stock.integer' => 'Stok harus berupa angka.',
+            'stock.min' => 'Stok tidak boleh kurang dari 0.',
+            'unit.required' => 'Satuan wajib diisi.',
+            'status.required' => 'Status produk wajib dipilih.',
+            'status.in' => 'Status harus aktif atau tidak aktif.',
         ]);
 
         Product::create($request->all());
 
-        return redirect()->route('products.index')
-            ->with('success', 'Product created successfully.');
+        return redirect()->route('products.index')->with('success', 'Produk berhasil ditambahkan.');
     }
+
 
     /**
      * Display the specified resource.
@@ -67,19 +78,32 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $request->validate([
-            'code' => 'required|string|max:50|unique:products,code,'.$product->id,
-            'name' => 'required|string|max:255',
+        'code' => ['required', 'regex:/^[A-Za-z0-9]+$/', 'max:50', 'unique:products,code,' . $product->id . ',id'],
+
+            'name' => 'required|string|max:50',
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'unit' => 'required|string|max:20',
             'status' => 'required|in:active,inactive',
+        ], [
+            'code.required' => 'Kode produk wajib diisi.',
+            'code.unique' => 'Kode produk sudah digunakan.',
+            'name.required' => 'Nama produk wajib diisi.',
+            'price.numeric' => 'Harga tidak valid.',
+            'price.min' => 'Harga tidak boleh negatif.',
+            'stock.required' => 'Stok wajib diisi.',
+            'stock.integer' => 'Stok harus berupa angka.',
+            'stock.min' => 'Stok tidak boleh kurang dari 0.',
+            'unit.required' => 'Satuan wajib diisi.',
+            'status.required' => 'Status produk wajib dipilih.',
+            'status.in' => 'Status harus aktif atau tidak aktif.',
         ]);
 
         $product->update($request->all());
 
         return redirect()->route('products.index')
-            ->with('success', 'Product updated successfully');
+            ->with('success', 'Produk berhasil diperbarui.');
     }
 
     /**

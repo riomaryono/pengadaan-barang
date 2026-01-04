@@ -38,7 +38,8 @@
                         @foreach($orders as $po)
                         <tr>
                             <td>{{ $po->po_number }}</td>
-                            <td>{{ $po->vendor->name }}</td>
+                           <td>{{ $po->vendor?->name ?? '-' }}</td>
+
                             <td>{{ $po->purchaseRequest->pr_number }}</td>
                             <td>{{ $po->order_date->format('d M Y') }}</td>
                             <td>Rp {{ number_format($po->total_amount, 2) }}</td>

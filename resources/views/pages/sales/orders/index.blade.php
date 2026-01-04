@@ -46,7 +46,7 @@
                             @foreach($salesOrders as $order)
                             <tr>
                                 <td>{{ $order->order_number }}</td>
-                                <td>{{ $order->customer->name }}</td>
+                                <td>{{ $order->customer->name ?? '-'}}</td>
                                 <td>{{ $order->order_date->format('d M Y') }}</td>
                                 <td>{{ $order->delivery_date?->format('d M Y') ?? '-' }}</td>
                                 <td>{{ number_format($order->total_amount, 2) }}</td>

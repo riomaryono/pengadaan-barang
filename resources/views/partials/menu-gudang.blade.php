@@ -16,10 +16,11 @@
                     </li> --}}
 
                     {{-- Barang Masuk --}}
+                    {{--  
                     <li class="submenu-item {{ Request::is('warehouse/incoming/create') ? 'active' : '' }}">
                         <a href="{{ route('warehouse.incoming.create') }}" class="submenu-link">Tambah Barang Masuk</a>
                     </li>
-
+                    --}}
                     <li class="submenu-item">
                         <a href="{{ route('warehouse.incoming_products') }}" class="submenu-link">Barang Masuk</a>
                     </li>

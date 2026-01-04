@@ -1,7 +1,7 @@
 @extends('layouts.app-vertical')
 
 @section('page-title')
-  <x-page-title-vertical :title="'Dashboard Gudang'" :btnBack="false"></x-page-title-vertical>
+  <x-page-title-vertical :title="'Dashboard'" :btnBack="false"></x-page-title-vertical>
 @endsection
 
 @section('content')

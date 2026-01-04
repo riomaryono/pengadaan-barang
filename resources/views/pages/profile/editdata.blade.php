@@ -25,7 +25,7 @@
                   <textarea name="address" id="address" class="form-control mt-1 @error('address') is-invalid @enderror" rows="3" placeholder="Ketik Alamat">{{ old('address', $pengguna->address) }}</textarea>
                   @error('address') <span class="invalid-feedback">{{ $message }}</span> @enderror
                 </div>
-
+<!--
                 <div class="col-12 form-group mb-3">
                   <label for="role" class="required">Role</label>
                   <select class="form-select mt-2 select2 @error('role') is-invalid @enderror" name="role" id="role" data-width="100%" required>
@@ -36,7 +36,7 @@
                   </select>
                   @error('role') <span class="invalid-feedback">{{ $message }}</span> @enderror
                 </div>
-
+-->
                 <div class="col-12 form-group mb-3">
                   <label for="password" class="">Password Baru <small>(Opsional)</small></label>
                   <input type="password" name="password" id="password" class="form-control mt-1 @error('password') is-invalid @enderror" placeholder="Ketik Password Baru">

@@ -23,9 +23,11 @@
             <div class="card-header">
                 <div class="d-flex justify-content-between">
                     <h4 class="card-title">Product List</h4>
+                     @if (auth()->user()->role !== 'sales')
                     <a href="{{ route('products.create') }}" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i> Add New Product
                     </a>
+                    @endif
                 </div>
             </div>
             <div class="card-body">
@@ -65,6 +67,7 @@
                                     <a href="{{ route('products.show', $product->id) }}" class="btn btn-sm btn-info">
                                         <i class="bi bi-eye"></i>
                                     </a>
+                                     @if (auth()->user()->role !== 'sales')
                                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-sm btn-primary mx-1">
                                         <i class="bi bi-pencil"></i>
                                     </a>
@@ -75,6 +78,7 @@
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

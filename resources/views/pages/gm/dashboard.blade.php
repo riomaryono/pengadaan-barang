@@ -22,6 +22,7 @@
                     </div>
                 </div>
             </div>
+            {{--  
             <div class="col-md-4">
                 <div class="card">
                     <div class="card-body">
@@ -30,6 +31,7 @@
                         <a href="{{ route('gm.sales_report') }}" class="btn btn-sm btn-success">Detail</a>
                     </div>
                 </div>
+                 --}}
             </div>
             <div class="col-md-4">
                 <div class="card">

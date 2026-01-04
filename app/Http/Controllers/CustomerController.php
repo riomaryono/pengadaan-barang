@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
 
 class CustomerController extends Controller
 {
@@ -24,12 +26,35 @@ class CustomerController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'nullable|email|unique:customers,email',
-            'phone'   => 'nullable|string|max:20',
-            'npwp'    => 'nullable|string|max:50',
+            'name'    => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('customers')->whereNull('deleted_at'),
+            ],
+            'email'   => [
+                'nullable',
+                'email',
+                Rule::unique('customers')->whereNull('deleted_at'),
+            ],
+            'phone'   => [
+                'nullable',
+                'regex:/^[0-9]{10,15}$/',
+                Rule::unique('customers')->whereNull('deleted_at'),
+            ],
+            'npwp'    => [
+                'nullable',
+                'string',
+                'max:50',
+                Rule::unique('customers')->whereNull('deleted_at'),
+            ],
             'address' => 'nullable|string|max:500',
             'status'  => 'required|in:active,inactive',
+        ], [
+            'name.unique'   => 'Nama customer sudah digunakan.',
+            'email.unique'  => 'Email sudah digunakan.',
+            'phone.unique'  => 'Nomor telepon sudah digunakan.',
+            'npwp.unique'   => 'NPWP sudah digunakan.',
         ]);
 
         Customer::create($request->all());
@@ -50,21 +75,45 @@ class CustomerController extends Controller
     }
 
     // Update data customer
-    public function update(Request $request, Customer $customer)
-    {
-        $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'nullable|email|unique:customers,email,' . $customer->id,
-            'phone'   => 'nullable|string|max:20',
-            'npwp'    => 'nullable|string|max:50',
-            'address' => 'nullable|string|max:500',
-            'status'  => 'required|in:active,inactive',
-        ]);
+  public function update(Request $request, Customer $customer)
+{
+    $request->validate([
+        'name'    => [
+            'required',
+            'string',
+            'max:50',
+            Rule::unique('customers')->ignore($customer->id)->whereNull('deleted_at'),
+        ],
+        'email'   => [
+            'nullable',
+            'email',
+            Rule::unique('customers')->ignore($customer->id)->whereNull('deleted_at'),
+        ],
+        'phone'   => [
+            'nullable',
+            'regex:/^[0-9]{10,15}$/',
+            Rule::unique('customers')->ignore($customer->id)->whereNull('deleted_at'),
+        ],
+        'npwp'    => [
+            'nullable',
+            'string',
+            'max:50',
+            Rule::unique('customers')->ignore($customer->id)->whereNull('deleted_at'),
+        ],
+        'address' => 'nullable|string|max:500',
+        'status'  => 'required|in:active,inactive',
+    ], [
+        'name.unique'   => 'Nama customer sudah digunakan.',
+        'email.unique'  => 'Email sudah digunakan.',
+        'phone.unique'  => 'Nomor telepon sudah digunakan.',
+        'npwp.unique'   => 'NPWP sudah digunakan.',
+    ]);
 
-        $customer->update($request->all());
+    $customer->update($request->all());
 
-        return redirect()->route('customers.index')->with('success', 'Customer berhasil diperbarui.');
-    }
+    return redirect()->route('customers.index')->with('success', 'Customer berhasil diperbarui.');
+}
+
 
     // Hapus customer (soft delete)
     public function destroy(Customer $customer)

@@ -97,7 +97,8 @@
                         <tr>
                             <td>{{ $order->order_number }}</td>
                             <td>{{ $order->order_date->format('d/m/Y') }}</td>
-                            <td>{{ $order->customer->name }}</td>
+                            <td>{{ $order->customer->name ?? '-' }}</td>
+
                             <td>{{ $order->user->name }}</td>
                                 <td>
                                     <span class="badge bg-{{ $order->status == 'draft' ? 'secondary' : ($order->status == 'submitted' ? 'info' : ($order->status == 'processing' ? 'warning' : ($order->status == 'shipped' ? 'primary' : ($order->status == 'delivered' ? 'success' : 'danger')))) }}">
@@ -111,7 +112,7 @@
                 </table>
             </div>
             <div class="mt-3">
-                {{ $sales->appends(request()->query())->links() }}
+                {{ $sales->links('pagination::bootstrap-5') }}
             </div>
         </div>
     </div>

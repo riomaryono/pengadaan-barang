@@ -57,7 +57,7 @@ class AdminMarketingController extends Controller
     {
         $validated = $request->validate([
             'delivery_date' => 'required|date',
-            'driver_name' => 'required|string|max:255',
+            'driver_name' => 'required|string|max:50',
             'vehicle_number' => 'required|string|max:20',
             'items' => 'required|array',
             'items.*.product_id' => 'required|exists:products,id',
@@ -207,7 +207,7 @@ $order->items()->update(['quantity' => $totalQuantity]); // Lebih cepat
             $salesOrder->save();
         }
 
-        return redirect()->route('admin_marketing.verify_stock')
+      return redirect()->route('warehouse.incoming_products')
             ->with('success', 'Stok barang berhasil diupdate dan log inventory dicatat.');
     }
 

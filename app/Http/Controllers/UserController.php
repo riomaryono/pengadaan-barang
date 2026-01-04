@@ -23,18 +23,25 @@ class UserController extends Controller
     }
 
     // Store
-    public function store(Request $request){
-      $request->validate([
+public function store(Request $request){
+    $request->validate([
         'name' => 'required',
-        'email' => 'required|unique:users,email',
+        'email' => [
+            'required',
+            'email',
+            'unique:users,email',
+            'regex:/^[\w\.-]+@(gmail\.com|company\.com)$/i' // hanya izinkan domain tertentu
+        ],
         'address' => 'nullable',
         'role' => 'required',
         'password' => 'required',
-      ]);
+    ]);
 
-      User::create($request->all());
-      return redirect(route('user.index'))->withSuccess('Data berhasil ditambahkan!');
-    }
+    User::create($request->all());
+
+    return redirect(route('user.index'))->withSuccess('Data berhasil ditambahkan!');
+}
+
 
     // Show
     public function show(User $user){
@@ -50,7 +57,12 @@ class UserController extends Controller
     public function update(Request $request, User $user){
       $request->validate([
         'name' => 'required',
-        'email' => 'required|unique:users,email,' . $user->id,
+       'email' => [
+            'required',
+            'email',
+            'unique:users,email',
+            'regex:/^[\w\.-]+@(gmail\.com|company\.com)$/i' // hanya izinkan domain tertentu
+        ],
         'address' => 'nullable',
         'role' => 'required',
         'password' => 'nullable',

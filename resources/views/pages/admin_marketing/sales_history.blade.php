@@ -111,7 +111,7 @@
                 </table>
             </div>
             <div class="mt-3">
-                {{ $sales->appends(request()->query())->links() }}
+                {{ $sales->links('pagination::bootstrap-5') }}
             </div>
         </div>
     </div>

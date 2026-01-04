@@ -73,6 +73,7 @@
     @include('partials.toastify')
 
     <script src="/customize/script.js"></script>
+    @stack('scripts')
 
     <x-js>
       @stack('js')

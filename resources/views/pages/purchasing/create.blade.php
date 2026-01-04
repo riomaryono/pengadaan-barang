@@ -73,20 +73,22 @@
                                 <td>
                                     {{ $item['quantity'] }}
                                     <input type="hidden" name="items[{{ $index }}][quantity]" 
-                                        value="{{ $item['quantity'] }}">
+                                        class="item-qty" value="{{ $item['quantity'] }}">
                                 </td>
                                 <td>
                                     <input type="number" name="items[{{ $index }}][unit_price]" 
                                         class="form-control unit-price" min="0" step="0.01" required>
                                 </td>
-                                <td class="subtotal">0.00</td>
+                                <td>
+                                    <span class="subtotal item-subtotal">0.00</span>
+                                </td>
                             </tr>
                             @endforeach
                         </tbody>
                         <tfoot>
                             <tr>
                                 <th colspan="3" class="text-end">Total</th>
-                                <th id="total-amount">0.00</th>
+                                <th><span id="total-amount">0.00</span></th>
                             </tr>
                         </tfoot>
                     </table>
@@ -104,24 +106,27 @@
     </section>
 </div>
 
+{{-- Include jQuery if not yet loaded --}}
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        // Hitung total saat harga diubah
-        $(document).on('input', '.unit-price', function() {
-            let row = $(this).closest('tr');
-            let quantity = row.find('input[name*="quantity"]').val();
-            let price = $(this).val();
-            let subtotal = quantity * price;
-            row.find('.subtotal').text(subtotal.toFixed(2));
-            
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(function() {
+        $('.unit-price').on('change', function() {
+            let $row = $(this).closest('tr');
+            let quantity = parseFloat($row.find('.item-qty').val()) || 0;
+            let unitPrice = parseFloat($(this).val()) || 0;
+            let subtotal = quantity * unitPrice;
+
+            $row.find('.item-subtotal').html(subtotal.toFixed(2));
+
             updateTotal();
         });
 
         function updateTotal() {
             let total = 0;
-            $('.subtotal').each(function() {
-                total += parseFloat($(this).text());
+            $('.item-subtotal').each(function() {
+                let val = parseFloat($(this).text()) || 0;
+                total += val;
             });
             $('#total-amount').text(total.toFixed(2));
         }
